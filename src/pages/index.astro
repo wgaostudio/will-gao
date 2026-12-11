@@ -1,7 +1,10 @@
 ---
+import { existsSync } from "node:fs";
 import Layout from "../layouts/Layout.astro";
 import Demo from "../components/Demo.astro";
 import { withBase } from "../base.js";
+const sectionalVideo = existsSync("public/projects/sectional.mp4");
+const sectionalDemo = "https://wgaostudio.github.io/sectional-demo/";
 ---
 
 <Layout description="Will Gao’s timeline of projects and experiments, writing, and mathematical notes at the University of Washington.">
@@ -47,16 +50,21 @@ import { withBase } from "../base.js";
     <section class="entry">
       <time>Nov 2026</time>
       <div>
-        <button class="shot" aria-label="Enlarge sectional preview">
-          <img src={withBase("/sectional.webp")} alt="sectional demo screenshot" />
-        </button>
+        {sectionalVideo ? (
+          <Demo name="sectional" label="Sectional" poster="/sectional.webp" />
+        ) : (
+          <a class="shot demo" href={sectionalDemo} aria-label="Try the interactive Sectional demo">
+            <img src={withBase("/sectional.webp")} alt="" />
+            <span>Try demo</span>
+          </a>
+        )}
         <h3>Individual Practice of Ensemble Music</h3>
         <p>
           <em>It’s there.</em>
         </p>
         <p>
           I needed a way to practice ensemble music on my own for glee.{" "}
-          <a href="https://wgaostudio.github.io/sectional-demo/">Sectional</a> runs on Legato 2,
+          <a href={sectionalDemo}>Sectional</a> runs on Legato 2,
           which I begged Noah Smith’s group to release a little sooner.
         </p>
         <details>

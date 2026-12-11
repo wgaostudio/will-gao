@@ -20,7 +20,7 @@ document.querySelector("#theme").onclick = () => {
 const dialog = document.querySelector("dialog");
 const preview = document.querySelector("#preview");
 const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-for (const button of document.querySelectorAll(".avatar,.shot")) {
+for (const button of document.querySelectorAll(".avatar,button.shot")) {
   const media = button.querySelector("img,video");
   if (media instanceof HTMLVideoElement) {
     button.addEventListener("pointerenter", (e) => {
