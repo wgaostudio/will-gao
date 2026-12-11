@@ -1,64 +1,267 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import NoteRow from '../components/NoteRow.astro';
-import CvLink from '../components/CvLink.astro';
-import notes from '../data/notes.json';
-import { withBase } from '../base.js';
-const featuredNotes = ['reinforcement-learning', 'gradient-descent', 'martingales-diffusions'].map(slug => notes.find(n => n.slug === slug));
+import Layout from "../layouts/Layout.astro";
+import Demo from "../components/Demo.astro";
+import { withBase } from "../base.js";
 ---
-<Layout description="Will Gao is a fourth-year computer science and mathematics student at the University of Washington, formerly an applied scientist intern at Madrona Venture Group. Projects, research, essays, and extended mathematical notes.">
-  <section class="home-intro" aria-labelledby="intro-title">
-    <div class="home-intro-copy">
-      <p class="eyebrow">Mathematics, computing &amp; theater</p>
-      <h1 id="intro-title">Will Gao<span class="name-period">.</span></h1>
-      <p class="intro-lead">I’m a fourth-year in the University of Washington’s computer science BS/MS program, also majoring in pure mathematics.</p>
-      <p class="intro-detail">This summer I was an applied scientist intern at Madrona Venture Group, where I worked on large-scale data and ML problems and designed a founder-discovery model for the firm’s investors. My interests were previously in combinatorial optimization and probability; I’m now shifting toward empirical AI. I also write about <a href={withBase('/writing/')}>musical theater</a>.</p>
-      <p class="intro-detail">I’m looking for a model-focused machine learning engineering role at a startup, or a research residency, for June 2027–June 2028, before returning to UW for the master’s year.</p>
-      <div class="intro-links"><CvLink/><a href="mailto:wgaostudio@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div>
+
+<Layout description="Will Gao’s timeline of projects and experiments, writing, and mathematical notes at the University of Washington.">
+  <div class="intro">
+    <p>
+      CS and Math senior at UW (not Wisconsin). A builder for now. Someday I’d like to go back to
+      venture capital, this time as an investor.
+    </p>
+
+    <p>
+      In the meantime, I organize a small discussion group. Every other week we pick a startup
+      market and dig into it. So far we’ve covered personal AI assistants, AI short films, and
+      offensive cybersecurity.
+    </p>
+
+    <p>
+      I’ll forever remember the naïve version of myself who made a serious attempt at probability
+      theory and theoretical computer science.
+    </p>
+
+    <p>
+      I sincerely believe that after recursive self-improvement, everyone will be some kind of
+      artist. I figured there was no better time to{" "}
+      <a href={withBase("/writing/")}>start writing</a> than now.
+    </p>
+  </div>
+  <h2 class="title">In Memory of the Topics I Explored Over the Years</h2>
+  <div class="timeline">
+    <section class="entry">
+      <time>Dec 2026</time>
+      <div>
+        <h3>A Publishing Platform for AI-Era Small Results</h3>
+        <p>
+          <em>Scrapped as a bad idea.</em>
+        </p>
+        <p>
+          What if you could stitch together a bunch of results too small to publish on their own
+          into a paper worth reading? My friends in HCI talked me back to a more fundamental
+          question. How can AI teach humans to produce publication-grade work?
+        </p>
+      </div>
+    </section>
+    <section class="entry">
+      <time>Nov 2026</time>
+      <div>
+        <button class="shot" aria-label="Enlarge sectional preview">
+          <img src={withBase("/sectional.webp")} alt="sectional demo screenshot" />
+        </button>
+        <h3>Individual Practice of Ensemble Music</h3>
+        <p>
+          <em>It’s there.</em>
+        </p>
+        <p>
+          I needed a way to practice ensemble music on my own for glee.{" "}
+          <a href="https://wgaostudio.github.io/sectional-demo/">Sectional</a> runs on Legato 2,
+          which I begged Noah Smith’s group to release a little sooner.
+        </p>
+        <details>
+          <summary class="more">More on this</summary>
+          <p>
+            As for accuracy… I think it needs real scans and more divisi in the training data, and
+            probably grammar-constrained decoding.
+          </p>
+        </details>
+      </div>
+    </section>
+    <section class="entry">
+      <time>Oct 2026</time>
+      <div>
+        <h3>Local Agents for Household Tasks</h3>
+        <p>
+          <em>Still, uhh, going.</em>
+        </p>
+        <p>
+          Applied to YC. Didn’t even get an interview. In my defense, I’d just spent a summer
+          building a model that scores founders, and I’m fairly sure it would have passed on me too.
+        </p>
+        <p>
+          I still want to find out whether people would trust an AI with their medical records,
+          legal paperwork, or home-device data if it ran entirely in their own home.
+        </p>
+      </div>
+    </section>
+    <section class="entry">
+      <time>Oct 2026</time>
+      <div>
+        <h3>AI Glasses for Kids</h3>
+        <p>
+          <em>May pivot.</em>
+        </p>
+        <p>
+          I liked the idea of an AI teacher living in a pair of glasses, helping kids discover their
+          interests. But I don’t yet trust a local model to judge whether a stapler was safe for an
+          eight-year-old. And that’s before getting into the regulatory questions.
+        </p>
+      </div>
+    </section>
+    <section class="era">
+      <h2>Summer 2026 · Madrona</h2>
+      <p>
+        I spent the summer as an applied science intern at Madrona, a venture capital firm.
+        Somewhere around here I started asking myself, <em>“Is this a feature or a company?”</em>
+      </p>
+      <p>
+        Before Madrona, I leaned on the comforting logic that even if nobody else used what I built,
+        at least I would. In hindsight, that’s a trap. It is entirely possible to build something
+        even <em>you</em> don’t want to use.
+      </p>
+    </section>
+    <section class="entry">
+      <time>May 2026</time>
+      <div>
+        <h3>Learning Dating Preferences</h3>
+        <p>
+          I advised an AI dating app on an idea. Instead of filling out a long questionnaire, people
+          could rate a handful of sample profiles. The attributes we say we value in a partner don’t
+          always match the choices we make. We never tested it. I’m still curious.
+        </p>
+      </div>
+    </section>
+    <section class="entry">
+      <time>Apr 2026</time>
+      <div>
+        <h3>Multi-Vendor Agent Debate Platform</h3>
+        <p>
+          I started building a tool to let models from different providers argue with each other,
+          then got pulled away by other stuff. About a month later, a YC startup launched Serno with
+          essentially the same idea. I couldn’t see much of a moat, but I still wanted the tool.
+        </p>
+      </div>
+    </section>
+    <section class="entry">
+      <time>Apr 2026</time>
+      <div>
+        <h3>No-Code Builder with Deterministic Templates</h3>
+        <p>
+          <em>Never built.</em>
+        </p>
+        <p>
+          As a math student with some background in formal verification, I was skeptical that LLM
+          scaling would keep holding up. I had no idea how far it would go.
+        </p>
+      </div>
+    </section>
+    <section class="entry">
+      <time>Dec 2025</time>
+      <div>
+        <Demo name="lale" label="Lale" />
+        <h3>Knowledge Graphs and Note-Taking with Lean</h3>
+        <p>
+          <em>Still maintained (no idea why).</em>
+        </p>
+        <p>
+          I learn by writing my own textbook. That’s how I got interested in taking notes with Lean
+          and verifying the steps of a proof as I wrote it. I built{" "}
+          <a href="https://github.com/wgaostudio/lale">Lale</a> at the UW Lean Hackathon in May
+          2026, where it won an Honorable Mention.
+        </p>
+        <details>
+          <summary class="more">More on this</summary>
+          <p>
+            The other half of the idea was a community knowledge graph. A math major and an
+            engineering major studying stochastic processes come in with very different backgrounds.
+            What if you could import the prerequisites you needed the way you’d install a software
+            package?
+          </p>
+          <p>
+            This was my first attempt at a problem I didn’t realize was a research field. How do you
+            transfer knowledge from an LLM to a human? I found out when Megha Srivastava visited UW
+            and spoke about AI helping humans learn high-performance racing.
+          </p>
+        </details>
+      </div>
+    </section>
+    <section class="entry">
+      <time>Jul 2025</time>
+      <div>
+        <h3>A Journal for PhD-Bound Undergrads</h3>
+        <p>
+          <em>Sunset in early 2026. Even I didn’t use it.</em>
+        </p>
+        <p>
+          <a href="https://ad-studium.vercel.app/">Ad Studium</a> came with memory management,
+          comprehension checks, and a “Letter to Future Self.” It was my first real software
+          engineering project. The frontend is still up, but the backend is retired.
+        </p>
+        <details>
+          <summary class="more">More on this</summary>
+          <p>
+            I insisted on client-side end-to-end encryption, which was pretty ridiculous given that
+            I still had to pass plaintext through an API. At the time I thought that’s what users
+            wanted from an indie developer.
+          </p>
+          <p>
+            It was also my first exploration of proactive AI. The journal would check in to see
+            whether you’d actually followed through on the roadmaps you set.
+          </p>
+        </details>
+      </div>
+    </section>
+    <section class="entry">
+      <time>Apr 2025</time>
+      <div>
+        <Demo name="closetscan" label="ClosetScan" />
+        <h3>AI Styling and Wardrobe Digitization</h3>
+        <p>
+          I spent most of 2025 thinking about an AI stylist. What survived was{" "}
+          <a href="https://wgaostudio.github.io/closetscan-demo/">ClosetScan</a>, a connector that
+          turns a five-minute closet walkthrough into a digitized wardrobe. I still don’t understand
+          why everyone else makes you waste an entire afternoon uploading your clothes one by one.
+        </p>
+        <details>
+          <summary class="more">More on this</summary>
+          <p>
+            By November I’d scoped v1 around wardrobe digitization, daily outfit planning, a
+            shopping consultant, and a community feature for recreating looks. I built a prototype
+            in December. It stalled partly because I couldn’t find a designer and mostly because it
+            was still just a list of features.
+          </p>
+          <p>
+            I tried a few adjacent ideas, too. An AI mirror for malls or home in December 2025, a
+            styling workflow inside a personal agent in March 2026, and a thrifting tool in July.
+          </p>
+        </details>
+      </div>
+    </section>
+  </div>
+  <section class="academic" aria-labelledby="research">
+    <div class="section-heading">
+      <h2 id="research">Research &amp; teaching</h2>
     </div>
-    <aside class="intro-margin"><img class="portrait" src={withBase('/portrait.jpg')} alt="Will Gao at the University of Washington" width="160" height="213" fetchpriority="high"/></aside>
-  </section>
-  <section class="selected-projects" aria-labelledby="projects">
-    <div class="section-heading"><h2 id="projects"><span class="section-number" aria-hidden="true">01</span> Selected projects</h2></div>
-    <article class="project-row">
-      <div class="project-media">
-        <video class="project-video" controls playsinline preload="none" poster={withBase('/projects/closetscan-poster.jpg')} aria-label="ClosetScan demonstration: from a closet recording to a garment catalogue">
-          <source src={withBase('/projects/closetscan.mp4')} type="video/mp4"/>
-          <a href={withBase('/projects/closetscan.mp4')}>Watch the ClosetScan demonstration</a>
-        </video>
+    <article class="note-row">
+      <div class="meta">
+        Ongoing
+        <br />
+        Not yet published
       </div>
-      <div class="project-copy">
-        <p class="project-kicker">Computer vision · Personal tools</p>
-        <h3><a href="https://wgaostudio.github.io/closetscan-demo/">ClosetScan</a></h3>
-        <p class="project-deck">A wardrobe catalogue from a phone video.</p>
-        <p>Extracts garments from a closet walkthrough, groups multiple views of each piece, and adds generated flat-lays and descriptions. The interactive demo pairs a 34-piece catalogue with frames from the original recording.</p>
-        <div class="project-links"><a href="https://wgaostudio.github.io/closetscan-demo/">Explore the demo <span aria-hidden="true">↗</span></a><a href="https://github.com/wgaostudio/closetscan">Source <span aria-hidden="true">↗</span></a></div>
+      <div>
+        <h3>Ising formulations for combinatorial optimization</h3>
+        <p>
+          Ising formulations for the traveling salesperson problem and related graph optimization
+          problems. Mentored by Prof. Jerry Li (UW), collaborating with Medha Mittal (UW) and
+          Devrath Iyer (Stanford), with guidance from Prof. Sara Achour (Stanford).
+        </p>
       </div>
     </article>
-    <article class="project-row">
-      <div class="project-media">
-        <video class="project-video landscape" controls playsinline preload="none" poster={withBase('/projects/lale-poster.jpg')} aria-label="Lale demonstration: checking a proof in an Overleaf paper step by step in Lean">
-          <source src={withBase('/projects/lale.mp4')} type="video/mp4"/>
-          <a href={withBase('/projects/lale.mp4')}>Watch the Lale demonstration</a>
-        </video>
+    <article class="note-row" id="teaching">
+      <div class="meta">
+        Autumn 2026
+        <br />
+        Teaching assistant
       </div>
-      <div class="project-copy">
-        <p class="project-kicker">Formal verification · Experimental</p>
-        <h3><a href="https://github.com/wgaostudio/lale">Lale</a></h3>
-        <p class="project-deck">Your proof, checked step by step in Lean.</p>
-        <p>Maps the definitions, lemmas and theorems in an Overleaf paper, restates each step of a written proof in Lean 4, and shows exactly which step fails. It checks whether the proof works, not just whether the result is true. A Chrome extension and macOS app; Lean and Mathlib run locally.</p>
-        <div class="project-links"><a href="https://github.com/wgaostudio/lale">Read about the project <span aria-hidden="true">↗</span></a></div>
+      <div>
+        <h3>
+          <a href="https://courses.cs.washington.edu/courses/cse422/26au/cse422au26.html">
+            CSE 422: Advanced Toolkit for Modern Algorithms
+          </a>
+        </h3>
+        <p>University of Washington.</p>
       </div>
     </article>
   </section>
-  <section aria-labelledby="research">
-    <div class="section-heading"><h2 id="research"><span class="section-number" aria-hidden="true">02</span> Research &amp; teaching</h2></div>
-    <article class="note-row"><div class="meta">Ongoing<br/>Not yet published</div><div><h3>Ising formulations for combinatorial optimization</h3><p>Ising formulations for the traveling salesperson problem and related graph optimization problems. Mentored by Prof. Jerry Li (UW), collaborating with Medha Mittal (UW) and Devrath Iyer (Stanford), with guidance from Prof. Sara Achour (Stanford).</p></div></article>
-    <article class="note-row" id="teaching"><div class="meta">Autumn 2026<br/>Teaching assistant</div><div><h3><a href="https://courses.cs.washington.edu/courses/cse422/26au/cse422au26.html">CSE 422: Advanced Toolkit for Modern Algorithms</a></h3><p>University of Washington.</p></div></article>
-  </section>
-  <section aria-labelledby="writing">
-    <div class="section-heading"><h2 id="writing"><span class="section-number" aria-hidden="true">03</span> Writing</h2><a href={withBase('/writing/')}>All writing</a></div>
-    <article class="feature"><div class="meta">Musical theater</div><div><h3><a href={withBase('/writing/if-i-believe-in-you-this-much/')}>If I Believe in You This Much</a></h3><p>The watch, the timer, and the limits of love in <em>The Last Five Years</em>.</p><a class="text-link" href={withBase('/writing/if-i-believe-in-you-this-much/')}>Read the essay</a></div></article>
-  </section>
-  <section aria-labelledby="notes"><div class="section-heading"><h2 id="notes"><span class="section-number" aria-hidden="true">04</span> Extended lecture notes</h2><a href={withBase('/notes/')}>All {notes.length} notes</a></div><p class="collection-intro">I sometimes expand lecture notes into a more systematic treatment, filling in proofs and connecting ideas. Here are a few of those notes.</p>{featuredNotes.map(note => <NoteRow note={note}/>)}</section>
 </Layout>

@@ -1,0 +1,539 @@
+@font-face {
+  font-family: Urbanist;
+  src: url("fonts/urbanist.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url("fonts/newsreader.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --ink: #3a3a3a;
+  --dark: #191919;
+  --muted: #707070;
+  --rule: #eaeaea;
+  --line: #ababab;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171717;
+  --ink: #d6d6d6;
+  --dark: #fafafa;
+  --muted: #aaa;
+  --rule: #353535;
+  --line: #777;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    1rem/1.75 Urbanist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.012em;
+  margin: 0;
+}
+.page {
+  width: min(40rem, 100% - 3rem);
+  margin: clamp(3rem, 9vw, 7.5rem) auto 4rem;
+}
+.mast,
+nav,
+footer,
+.who {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+.mast,
+footer {
+  justify-content: space-between;
+}
+.who {
+  gap: 1rem;
+}
+h1,
+h2,
+h3,
+p {
+  font: inherit;
+  margin: 0;
+}
+h1,
+h2,
+h3,
+strong {
+  color: var(--dark);
+  font-weight: 500;
+  font-family: Urbanist, system-ui, sans-serif;
+}
+p + p {
+  margin-top: 1rem;
+}
+a,
+button {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+a,
+.more {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.23em;
+  transition: text-decoration-color 0.16s;
+}
+a:hover,
+.more:hover {
+  text-decoration-color: currentColor;
+  color: var(--dark);
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+button svg {
+  display: block;
+}
+nav,
+footer,
+time,
+.meta,
+.back {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+nav a,
+footer a,
+.back {
+  text-decoration: none;
+}
+nav a:hover,
+footer a:hover,
+.back:hover {
+  text-decoration: underline;
+}
+.avatar img {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  object-position: 50% 61%;
+  border-radius: 50%;
+}
+.avatar,
+.shot {
+  cursor: zoom-in;
+}
+em,
+.title {
+  font:
+    italic 1.0625em/1.45 Newsreader,
+    Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.015em;
+}
+.intro {
+  margin: 2rem 0 3.75rem;
+}
+.title {
+  font-size: 1.55rem;
+  -webkit-text-stroke: 0;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.timeline {
+  margin-top: 2.4rem;
+}
+.entry,
+.group {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  align-items: baseline;
+}
+.entry {
+  margin-bottom: 2.65rem;
+}
+.entry p,
+.entry details {
+  margin-top: 0.55rem;
+}
+.entry p + p {
+  margin-top: 0.85rem;
+}
+.entry h3 {
+  font-size: 1.025rem;
+  line-height: 1.5;
+}
+.entry em {
+  color: var(--muted);
+}
+.entry summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--muted);
+  width: fit-content;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: " +";
+}
+details[open] summary:after {
+  content: " −";
+}
+.shot {
+  float: right;
+  margin: 0 0 0.4rem 1.2rem;
+  display: block;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: white;
+}
+.shot img {
+  display: block;
+  width: 6rem;
+}
+.shot:hover {
+  border-color: var(--line);
+}
+.era {
+  margin: 3.4rem 0 2.4rem;
+  padding: 1.75rem 0;
+  border-block: 1px solid var(--rule);
+}
+.era h2 {
+  margin-bottom: 0.7rem;
+}
+footer {
+  margin-top: 4rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.5rem;
+}
+dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  overflow: visible;
+  max-width: 90vw;
+}
+dialog::backdrop {
+  background: #000a;
+}
+dialog img {
+  display: block;
+  max-width: 88vw;
+  max-height: 85dvh;
+  border-radius: 8px;
+  cursor: zoom-out;
+}
+dialog button {
+  position: absolute;
+  right: 0.65rem;
+  top: 0.65rem;
+  background: #fffe;
+  color: #222;
+  font: 1.3rem/2rem Arial;
+  width: 2rem;
+  border-radius: 50%;
+}
+.group {
+  margin: 3rem 0;
+}
+.group h2 {
+  font-size: 0.9rem;
+  color: var(--muted);
+  -webkit-text-stroke: 0;
+}
+.list a {
+  display: block;
+  text-decoration: none;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.list a:first-child {
+  padding-top: 0;
+}
+.list a:hover,
+.list a:focus-visible {
+  border-color: currentColor;
+}
+.meta {
+  display: block;
+  line-height: 1.55;
+}
+.essay {
+  margin: 4rem auto;
+}
+.essay h1 {
+  font:
+    italic 2rem/1.25 Newsreader,
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  -webkit-text-stroke: 0;
+  text-wrap: balance;
+}
+.essay .meta {
+  margin: 0.75rem 0 2.4rem;
+}
+.essay p + p {
+  margin-top: 1.3rem;
+}
+.essay h2 {
+  margin: 2.3rem 0 1rem;
+}
+.essay p {
+  line-height: 1.85;
+}
+@media (max-width: 650px) {
+  .page {
+    margin-top: 2.4rem;
+  }
+  .entry,
+  .group {
+    display: block;
+  }
+  .entry time,
+  .group h2 {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .intro {
+    margin: 1.8rem 0 2.8rem;
+  }
+  .title {
+    font-size: 1.4rem;
+  }
+  .avatar img {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+  nav,
+  .who {
+    gap: 0.8rem;
+  }
+  .shot img {
+    width: 4.5rem;
+  }
+  .shot {
+    margin-left: 0.8rem;
+  }
+  .group {
+    margin: 2.3rem 0;
+  }
+  .essay {
+    margin-top: 2.6rem;
+  }
+}
+@media (max-width: 370px) {
+  .page {
+    width: calc(100% - 2rem);
+  }
+  nav {
+    gap: 0.6rem;
+  }
+  .who {
+    gap: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    animation: appear 0.24s ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @view-transition {
+    navigation: auto;
+  }
+}
+footer {
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+footer nav {
+  flex-wrap: wrap;
+  gap: 0.6rem 1.3rem;
+}
+footer > a {
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  footer nav {
+    gap: 0.5rem 1rem;
+  }
+}
+.skip:not(:focus) {
+  position: absolute;
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip:focus {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  background: var(--bg);
+  z-index: 2;
+}
+.mast {
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+nav [aria-current] {
+  color: var(--dark);
+  text-decoration: underline;
+}
+.demo {
+  background: var(--bg);
+  font-size: 0.875rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.demo video {
+  display: block;
+  width: 8rem;
+  height: auto;
+  max-height: 12rem;
+  object-fit: contain;
+}
+.demo span {
+  display: block;
+  padding: 0.25rem;
+}
+dialog video {
+  display: block;
+  max-width: 88vw;
+  max-height: 85dvh;
+}
+.essay h1,
+.page-intro h1,
+.reading-content h1 {
+  margin: 1.5rem 0 0.75rem;
+  font:
+    italic 2rem/1.2 Newsreader,
+    Georgia,
+    serif;
+}
+.essay-end,
+.academic,
+.collection,
+.aside-note {
+  margin-top: 3rem;
+}
+.essay ul,
+.essay ol {
+  padding-left: 1.3em;
+}
+.essay li {
+  margin: 0.7rem 0;
+}
+.essay blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
+}
+.note-row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  margin: 1.8rem auto;
+  align-items: baseline;
+}
+.note-row p {
+  margin-top: 0.5rem;
+}
+.academic,
+.collection {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.5rem;
+}
+.page {
+  --paper: var(--bg);
+  --moss: var(--ink);
+  --sans: Urbanist, sans-serif;
+  --display: Urbanist, sans-serif;
+  --serif: Georgia, serif;
+}
+.reading-content {
+  width: 100%;
+  max-width: 100%;
+  margin: 1rem 0;
+  font-family: Georgia, serif;
+  letter-spacing: normal;
+}
+.reading-content h2 {
+  font-size: 1.35rem;
+  margin: 2rem 0 1rem;
+}
+.reading-content h3 {
+  font-size: 1.15rem;
+  margin: 1.5rem 0 1rem;
+}
+.reading-content .article-summary,
+.reading-content .contents {
+  background: var(--bg);
+}
+.reading-content .note-document {
+  overflow-wrap: anywhere;
+}
+.reading-content mjx-container[display="true"] {
+  overflow-x: auto;
+  max-width: 100%;
+}
+@media (max-width: 650px) {
+  .note-row {
+    display: block;
+  }
+  .note-row .meta {
+    margin-bottom: 0.5rem;
+  }
+  .demo video {
+    width: 6rem;
+  }
+  .mast {
+    gap: 0.6rem;
+  }
+}
+@media print {
+  .mast,
+  footer,
+  .skip,
+  .shot,
+  dialog {
+    display: none;
+  }
+  .page {
+    margin: 0;
+    width: auto;
+  }
+}

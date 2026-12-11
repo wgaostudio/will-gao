@@ -1,25 +1,24 @@
-# Will Gao — personal website
+# Will Gao
 
-An Astro static site with Home, Writing, Notes, Research, Teaching, About, and seven complete mathematical notes. The design follows the supplied warm paper, moss, and serif reference.
+An Astro static site for [willhgao.com](https://willhgao.com). The homepage is a reverse-chronological timeline followed by research and teaching. Writing contains six pieces, including two synopses in progress. Notes contains seven mathematical articles.
 
-## Build
+## Local development
 
-Requires Node 22 and npm. Install with `npm ci`, then `npm run build`. Output is `dist/`.
-
-Set `SITE_URL` to the final public origin when building for your domain. It controls canonical links, structured data, Open Graph URLs, robots.txt, and the sitemap. Its current fallback is the private review deployment.
+Use Node 22 with npm. Run `npm ci`, then `npm run dev`. Run `npm run build` to generate `dist/`.
 
 ## Editing
 
-- Homepage: `src/pages/index.astro`
-- Research: `src/pages/research.astro`
-- Biography and experience: `src/pages/about.astro`
-- Note titles, descriptions, dates, and prerequisites: `src/data/notes.json`
-- Complete note bodies: `src/content/*.html`
-- Shared article template: `src/pages/notes/[slug].astro`
-- Theme and responsive layouts: `src/styles.css`
-- Original photo: `public/portrait.jpg`
+- Edit the introduction, timeline, research, and teaching in `src/pages/index.astro`.
+- Edit navigation, social links, and metadata in `src/layouts/Layout.astro`.
+- Update `src/pages/writing.astro`, the relevant file in `src/pages/writing/`, and `src/pages/sitemap.xml.ts` when adding a piece.
+- Replace `public/cv.pdf` to update the CV. The avatar uses `public/will.webp`.
+- Project clips and posters live under `public/projects/`. The demo component uses matching names for the MP4 and poster. Sectional uses a still image.
+- Site typography and layout live in `public/timeline.css`. The mathematical articles also load `src/styles.css` for equations, statements, and proofs. Urbanist and Newsreader are bundled with their licenses.
+- Update note metadata in `src/data/notes.json` and the bodies in `src/content/*.html`. The template is `src/pages/notes/[slug].astro`.
 
-Original note HTML is preserved in `sources/`. The reinforcement-learning note is imported from its LaTeX source with `scripts/import-latex-note.py`, then rendered with `scripts/render-note-math.mjs`. To re-import the original six HTML notes after editing those originals, run, in order:
+## Note imports
+
+The original source exports are separate from this checkout. With the source files restored to `sources/`, the reinforcement-learning note is imported from its LaTeX source with `scripts/import-latex-note.py`, then rendered with `scripts/render-note-math.mjs`. To re-import the original six HTML notes after editing those originals, run, in order:
 
 1. `python scripts/import-notes.py`
 2. `node scripts/prepare-math.mjs`
@@ -33,16 +32,6 @@ Re-importing overwrites the processed note bodies and generated contents indexes
 
 Math remains pre-rendered. Gradient descent includes build-time MathJax SVG and assistive MathML. Existing MathML is retained in the other source exports. Its native math layout must never be overridden with CSS `display: block`; overflow is handled by surrounding containers. The martingale source’s 83 plain-HTML expressions are transcribed and typeset with MathJax using `src/data/martingale-typesetting.json`. The PCA source supplied only SVG; its original vectors are preserved and given structured equation labels derived from MathJax's node tree. Original TeX would allow a stronger semantic MathML version of this note. Mathematical claims have not been independently audited.
 
-## GitHub Pages
+## Deployment
 
-A deployment workflow is included in `.github/workflows/pages.yml`. It works whether the site is served at the root of an origin (a personal `<username>.github.io` repository, or a custom domain) or at a project subpath (`<username>.github.io/<repo>`). The workflow passes GitHub Pages' configured `base_url` and `base_path` into the build as `SITE_URL` and `BASE_PATH`; `astro.config.mjs` reads `BASE_PATH` into its `base` option, and internal links/assets go through the `withBase()` helper in `src/base.js` so they resolve correctly under either scheme.
-
-Copy this project to the intended GitHub repository and enable GitHub Pages with GitHub Actions as the source. No further configuration is required for a project subpath deploy; add a custom domain later via a `public/CNAME` file if desired.
-
-## Content decisions
-
-The Writing page includes the two complete essays supplied by the author, with original publication links and credits. Musical theater is the primary writing focus. Teaching lists the current Autumn 2026 CSE 422 assistantship and links to the course website. About reflects the user-confirmed fourth-year BS/MS status, pure mathematics double major, June 2027–June 2028 job-search window, and Autumn 2028 return for the master’s year. Add the actual CV at `public/cv.pdf` and rebuild to activate the CV link. No unpublished research methods or internal Madrona operational details are included. Dates shown on notes come from the supplied material; the undated Substack essay has no invented publication date.
-
-## Verification
-
-The production build completed. Statement and proof classes are normalized by `scripts/unify-statements.py`; the shared stylesheet owns their presentation. Motion only runs when reduced motion is not requested, and does not animate article pages. All internal page links, contents anchors, and portrait references were checked. Each page has one H1, unique canonical metadata, and a description. The site has responsive CSS and print styles; browser-based visual and screen-reader testing has not been performed.
+The Pages workflow builds and deploys on pushes to `main` or manual dispatch. Feature branches do not deploy automatically. Keep `public/CNAME` and the site origin in `astro.config.mjs` aligned. The workflow provides `BASE_PATH`, and internal links use `withBase`.

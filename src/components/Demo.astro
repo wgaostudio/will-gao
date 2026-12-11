@@ -1,0 +1,16 @@
+---
+import { withBase } from "../base.js";
+const { name, label } = Astro.props;
+---
+
+<button class="shot demo" aria-label={`Watch ${label} demo`}>
+  <video
+    muted
+    playsinline
+    loop
+    preload="none"
+    poster={withBase(`/projects/${name}-poster.jpg`)}
+    src={withBase(`/projects/${name}.mp4`)}
+  ></video>
+  <span>Play demo</span>
+</button>
