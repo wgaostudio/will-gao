@@ -1,9 +1,8 @@
 ---
-import noteCSS from "../styles.css?url";
 import { withBase } from "../base.js";
 const {
   title = "Will Gao",
-  description = "Will Gao studies computer science and mathematics at the University of Washington. Research, mathematical notes, and selected work.",
+  description = "Will Gao studies computer science and mathematics at the University of Washington. Projects, experiments, and writing.",
   active = "",
   article = false,
   image = "/portrait.jpg",
@@ -37,7 +36,6 @@ const isHome = Astro.url.pathname === withBase("/");
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg?v=2")} />
-    {active === "Notes" && article && <link rel="stylesheet" href={noteCSS} />}
     <link rel="stylesheet" href={withBase("/timeline.css")} />
     <link
       rel="preload"
@@ -101,7 +99,6 @@ const isHome = Astro.url.pathname === withBase("/");
         <nav aria-label="Main navigation">
           {[
             ["Writing", "/writing/"],
-            ["Notes", "/notes/"],
             ["CV", "/cv.pdf"],
           ].map(([label, path]) => (
             <a href={withBase(path)} aria-current={active === label ? "page" : undefined}>

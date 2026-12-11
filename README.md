@@ -1,6 +1,6 @@
 # Will Gao
 
-An Astro static site for [willhgao.com](https://willhgao.com). The homepage is a reverse-chronological timeline followed by research and teaching. Writing contains six pieces, including two synopses in progress. Notes contains seven mathematical articles.
+An Astro static site for [willhgao.com](https://willhgao.com). The homepage is a reverse-chronological timeline. Writing contains six pieces, including two synopses in progress.
 
 ## Local development
 
@@ -8,13 +8,13 @@ Use Node 22 with npm. Run `npm ci`, then `npm run dev`. Run `npm run build` to g
 
 ## Editing
 
-- Edit the introduction, timeline, research, and teaching in `src/pages/index.astro`.
+- Edit the introduction and timeline in `src/pages/index.astro`.
 - Edit navigation, social links, and metadata in `src/layouts/Layout.astro`.
 - Update `src/pages/writing.astro`, the relevant file in `src/pages/writing/`, and `src/pages/sitemap.xml.ts` when adding a piece.
 - Replace `public/cv.pdf` to update the CV. The avatar uses `public/will.webp`.
 - Project clips and posters live under `public/projects/`. The demo component uses matching names for the MP4 and poster. Sectional uses the separate `public/sectional.webp` poster.
-- Site typography and layout live in `public/timeline.css`. The mathematical articles also load `src/styles.css` for equations, statements, and proofs. Urbanist and Newsreader are bundled with their licenses.
-- Update note metadata in `src/data/notes.json` and the bodies in `src/content/*.html`. The template is `src/pages/notes/[slug].astro`.
+- Site typography and layout live in `public/timeline.css`. Urbanist and Newsreader are bundled with their licenses.
+- The seven mathematical notes are archived outside the published site. Templates are in `src/archive/notes/`, with metadata in `src/data/notes.json`, content in `src/content/`, and math styles in `src/styles.css`.
 
 ## Note imports
 
