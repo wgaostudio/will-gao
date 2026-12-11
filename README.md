@@ -12,7 +12,7 @@ Use Node 22 with npm. Run `npm ci`, then `npm run dev`. Run `npm run build` to g
 - Edit navigation, social links, and metadata in `src/layouts/Layout.astro`.
 - Update `src/pages/writing.astro`, the relevant file in `src/pages/writing/`, and `src/pages/sitemap.xml.ts` when adding a piece.
 - Replace `public/cv.pdf` to update the CV. The avatar uses `public/will.webp`.
-- Project clips and posters live under `public/projects/`. The demo component uses matching names for the MP4 and poster. Sectional uses a still image.
+- Project clips and posters live under `public/projects/`. The demo component uses matching names for the MP4 and poster. Sectional uses the separate `public/sectional.webp` poster.
 - Site typography and layout live in `public/timeline.css`. The mathematical articles also load `src/styles.css` for equations, statements, and proofs. Urbanist and Newsreader are bundled with their licenses.
 - Update note metadata in `src/data/notes.json` and the bodies in `src/content/*.html`. The template is `src/pages/notes/[slug].astro`.
 

@@ -420,10 +420,6 @@ nav [aria-current] {
   color: var(--ink);
   cursor: pointer;
 }
-a.demo {
-  text-align: center;
-  text-decoration: none;
-}
 .demo video {
   display: block;
   width: 8rem;

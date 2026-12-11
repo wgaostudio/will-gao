@@ -1,9 +1,7 @@
 ---
-import { existsSync } from "node:fs";
 import Layout from "../layouts/Layout.astro";
 import Demo from "../components/Demo.astro";
 import { withBase } from "../base.js";
-const sectionalVideo = existsSync("public/projects/sectional.mp4");
 const sectionalDemo = "https://wgaostudio.github.io/sectional-demo/";
 ---
 
@@ -50,14 +48,7 @@ const sectionalDemo = "https://wgaostudio.github.io/sectional-demo/";
     <section class="entry">
       <time>Nov 2026</time>
       <div>
-        {sectionalVideo ? (
-          <Demo name="sectional" label="Sectional" poster="/sectional.webp" />
-        ) : (
-          <a class="shot demo" href={sectionalDemo} aria-label="Try the interactive Sectional demo">
-            <img src={withBase("/sectional.webp")} alt="" />
-            <span>Try demo</span>
-          </a>
-        )}
+        <Demo name="sectional" label="Sectional" poster="/sectional.webp" />
         <h3>Individual Practice of Ensemble Music</h3>
         <p>
           <em>It’s there.</em>
