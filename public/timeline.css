@@ -37,7 +37,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font:
-    1rem/1.75 Urbanist,
+    1.0625rem/1.75 Urbanist,
     system-ui,
     sans-serif;
   letter-spacing: -0.012em;
@@ -176,7 +176,7 @@ em,
   margin-top: 0.85rem;
 }
 .entry h3 {
-  font-size: 1.025rem;
+  font-size: 1.09rem;
   line-height: 1.5;
 }
 .entry em {

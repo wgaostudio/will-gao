@@ -37,12 +37,13 @@ const sectionalDemo = "https://wgaostudio.github.io/sectional-demo/";
       <div>
         <h3>A Publishing Platform for AI-Era Small Results</h3>
         <p>
-          <em>Scrapped as a bad idea.</em>
+          <em>Wrong problem to solve.</em>
         </p>
         <p>
-          What if you could stitch together a bunch of results too small to publish on their own
-          into a paper worth reading? My friends in HCI talked me back to a more fundamental
-          question. How can AI teach humans to produce publication-grade work?
+          Once AI makes small results cheap, there’ll be plenty of them too minor to publish on their
+          own. What if you could stitch them into a paper worth reading? My friends in HCI talked me
+          back to a more fundamental question: how can AI teach humans to produce publication-grade
+          work?
         </p>
       </div>
     </section>
@@ -52,12 +53,12 @@ const sectionalDemo = "https://wgaostudio.github.io/sectional-demo/";
         <Demo name="sectional" label="Sectional" poster="/sectional.webp" />
         <h3>Individual Practice of Ensemble Music</h3>
         <p>
-          <em>It’s there.</em>
+          <em>Works, mostly.</em>
         </p>
         <p>
           I needed a way to practice ensemble music on my own for glee.{" "}
-          <a href={sectionalDemo}>Sectional</a> runs on Legato 2,
-          which I begged Noah Smith’s group to release a little sooner.
+          <a href={sectionalDemo}>Sectional</a> runs on Legato 2, a model that reads
+          printed sheet music.
         </p>
         <details>
           <summary class="more">More on this</summary>
@@ -88,22 +89,37 @@ const sectionalDemo = "https://wgaostudio.github.io/sectional-demo/";
     <section class="entry">
       <time>Oct 2026</time>
       <div>
-        <h3>AI Glasses for Kids</h3>
+        <h3>Proactive Education for Kids via AI Glasses</h3>
         <p>
           <em>May pivot.</em>
         </p>
         <p>
           I liked the idea of an AI teacher living in a pair of glasses, helping kids discover their
-          interests. But I don’t yet trust a local model to judge whether a stapler is safe for an
-          eight-year-old. And that’s before getting into the regulatory questions.
+          interests. But it’s hard to tell what a kid is actually thinking, and products for children
+          face a much higher legal bar. Local models don’t help yet. They can’t even judge whether a
+          stapler is safe for an eight-year-old.
         </p>
+        <details>
+          <summary class="more">More on this</summary>
+          <p>
+            My mom, an elementary school teacher, put it this way. An eight-year-old is staring at
+            ants carrying food home. They might wish they were an ant (no homework). They might want
+            to know what the nest looks like inside. If they read, they might wonder whether jumping
+            in would take them to Wonderland. I had my doubts about that one, but my mom is very good.
+          </p>
+          <p>
+            Whatever the kid is thinking, the guidance can’t come at the ants’ expense. Nobody gets to
+            tear down their home to see inside. I was never guilty of that myself, mostly because I’m
+            afraid of insects.
+          </p>
+        </details>
       </div>
     </section>
     <section class="era">
       <h2>Summer 2026 · Madrona</h2>
       <p>
         I spent the summer as an applied science intern at Madrona, a venture capital firm.
-        Somewhere around here I started asking myself, <em>“Is this a feature or a company?”</em>
+        This is where I learned the canonical question, <em>“Is this a feature or a company?”</em>
       </p>
       <p>
         Before Madrona, I leaned on the comforting logic that even if nobody else used what I built,
@@ -121,21 +137,24 @@ const sectionalDemo = "https://wgaostudio.github.io/sectional-demo/";
         <p>
           I advised an AI dating app on an idea. Instead of filling out a long questionnaire, people
           could rate a handful of sample profiles. The attributes we say we value in a partner don’t
-          always match the choices we make. We never tested it.
+          always match the choices we make. It was never tested, though I still think it’s worth
+          building.
         </p>
       </div>
     </section>
     <section class="entry">
       <time>Apr 2026</time>
       <div>
-        <h3>Multi-Vendor Agent Debate Platform</h3>
+        <h3>Cross-Model Consensus for Vetting Ideas</h3>
         <p>
           <em>Abandoned independently by at least two parties.</em>
         </p>
         <p>
-          I started building a tool to let models from different providers argue with each other,
-          then got pulled away by other stuff. About a month later, a YC startup launched Serno with
-          essentially the same idea. I couldn’t see much of a moat, but I still wanted the tool.
+          I ran every idea past several LLMs. I’d finally reach consensus with one, then have to
+          defend the whole thing again in front of the next. So I started building a tool to put the
+          experts in the same room and let them debate it out first. Then I got pulled away by other
+          stuff. About a month later, a YC startup launched Serno with essentially the same idea, and
+          later pivoted to hiring. I couldn’t see much of a moat, but I still wanted the tool.
         </p>
       </div>
     </section>
@@ -144,12 +163,12 @@ const sectionalDemo = "https://wgaostudio.github.io/sectional-demo/";
       <div>
         <h3>No-Code Builder with Deterministic Templates</h3>
         <p>
-          <em>Never built.</em>
+          <em>Scrapped as a bad idea.</em>
         </p>
         <p>
           As a math student with some background in formal verification, I didn’t expect LLM
           scaling to hold up long enough for freeform generation to be reliable, so I bet on
-          deterministic templates. I had no idea how far it would go.
+          deterministic templates. I had no idea how far scaling would go.
         </p>
       </div>
     </section>
@@ -162,8 +181,9 @@ const sectionalDemo = "https://wgaostudio.github.io/sectional-demo/";
           <em>Still maintained, even though few people care about the proof once Lean accepts the statement.</em>
         </p>
         <p>
-          I learn by writing my own textbook. That’s how I got interested in taking notes with Lean
-          and verifying the steps of a proof as I wrote it. I built{" "}
+          I learn by writing my own textbook. I wanted an IDE for my notes: translating natural
+language into Lean behind the scenes to flag undefined terms, unstated assumptions, and
+skipped steps as I write. I built{" "}
           <a href="https://github.com/wgaostudio/lale">Lale</a> at the UW Lean Hackathon in May
           2026, where it won an Honorable Mention.
         </p>
@@ -172,13 +192,14 @@ const sectionalDemo = "https://wgaostudio.github.io/sectional-demo/";
           <p>
             The other half of the idea was a community knowledge graph. A math major and an
             engineering major studying stochastic processes come in with very different backgrounds.
-            What if you could import the prerequisites you needed the way you’d install a software
-            package?
+            If users contributed knowledge graphs to a shared, GitHub-style platform, a new learner
+            could import the right prior the way they’d install a package.
           </p>
           <p>
-            This was my first attempt at a problem I didn’t realize was a research field. How do you
-            transfer knowledge from an LLM to a human? I found out when Megha Srivastava visited UW
-            and spoke about AI helping humans learn high-performance racing.
+            This was my first attempt at a problem I didn’t realize was a research field:
+            transferring knowledge from an LLM to a human. I found out when Megha Srivastava, a
+            Stanford PhD student in human-robot interaction, visited UW and spoke about AI
+            helping humans learn high-performance racing.
           </p>
         </details>
       </div>
@@ -193,13 +214,19 @@ const sectionalDemo = "https://wgaostudio.github.io/sectional-demo/";
         <p>
           <a href="https://ad-studium.vercel.app/">Ad Studium</a> came with memory management,
           comprehension checks, and a “Letter to Future Self.” It was my first real software
-          engineering project. The frontend is still up, but the backend is retired.
+          engineering project and, like my other early ones, mostly a list of features. The frontend
+          is still up, but the backend is retired.
         </p>
         <details>
           <summary class="more">More on this</summary>
           <p>
+          In July 2025, models couldn't reliably apply different facets of a user to the right tasks, 
+          so I assumed people would need a separate memory for their entire academic journey. 
+          Looking back, I really lacked foresight into what was coming.
+          </p>
+          <p>
             I insisted on client-side end-to-end encryption, which was pretty ridiculous given that
-            I still had to pass plaintext through an API. At the time I thought that’s what users
+            I still had to pass plaintext through an API. At the time I thought that's what users
             wanted from an indie developer.
           </p>
           <p>
@@ -221,7 +248,7 @@ const sectionalDemo = "https://wgaostudio.github.io/sectional-demo/";
           I spent most of 2025 trying to build an AI stylist. After a team, a launch, and 14 users,
           we wound down in April 2026. What survived was{" "}
           <a href="https://wgaostudio.github.io/closetscan-demo/">ClosetScan</a>, a connector that
-          turns a five-minute closet walkthrough into a digitized wardrobe. 
+          turns a five-minute closet walkthrough into a digitized wardrobe.
           I still don’t understand why everyone else makes you waste an entire afternoon uploading your clothes one by one.
         </p>
         <details>
@@ -229,7 +256,7 @@ const sectionalDemo = "https://wgaostudio.github.io/sectional-demo/";
           <p>
             By November the team had scoped v1 around wardrobe digitization, daily outfit planning, a
             shopping consultant, and a community feature for recreating looks. I built it out in December.
-            It wasn't doing well.
+            It wasn’t doing well.
           </p>
           <p>
             I tried a few adjacent ideas, too. An AI mirror for malls or home in December 2025, a
