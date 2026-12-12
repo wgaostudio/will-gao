@@ -2,6 +2,7 @@ export function GET({ site }) {
   const paths = [
     "",
     "writing/",
+    "writing/nobody-pays-for-chers-closet/",
     "writing/the-bug-in-getting-married-today/",
     "writing/if-i-believe-in-you-this-much/",
     "writing/digital-college-texts/",

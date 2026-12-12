@@ -7,8 +7,8 @@ const articleSchema = {'@context':'https://schema.org','@type':'Article',headlin
 ---
 <Layout title={title} description={description} active="Writing" article structuredData={articleSchema}>
   <article class="essay">
-    <header class="essay-header"><a class="text-link" href={withBase('/writing/')}>← Writing</a><h1>{title}</h1>{subtitle && <p class="essay-subtitle">{subtitle}</p>}<p class="meta">{author}{date && <> · <time datetime={dateISO}>{date}</time></>}<br/>Originally published {source === 'Substack' ? 'on' : 'in'} <a href={sourceUrl}>{source}</a>.</p></header>
+    <header class="essay-header"><a class="text-link" href={withBase('/writing/')}>← Writing</a><h1>{title}</h1>{subtitle && <p class="essay-subtitle">{subtitle}</p>}<p class="meta">{author}{date && <> · <time datetime={dateISO}>{date}</time></>}{source && <><br/>Originally published {source === 'Substack' ? 'on' : 'in'} <a href={sourceUrl}>{source}</a>.</>}</p></header>
     <div class="essay-content"><slot/></div>
-    <p class="essay-end"><a href={sourceUrl}>Read the original on {source}</a> · <a href={withBase('/writing/')}>All writing</a></p>
+    <p class="essay-end">{source && <><a href={sourceUrl}>Read the original on {source}</a> · </>}<a href={withBase('/writing/')}>All writing</a></p>
   </article>
 </Layout>
