@@ -1,0 +1,52 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { withBase } from "../base.js";
+---
+
+<Layout
+  title="Venture Discussions"
+  description="Startup markets explored by our student discussion group, with slides from discussions led by Will Gao."
+>
+  <h1 style="margin-top:3rem">Venture Discussions</h1>
+  <div class="intro">
+    <p>
+      We’re a small group of students interested in startups and venture capital.
+      Every other week, one of us picks a startup market and leads a discussion on
+      how it works, who’s building in it, and where the opportunities might be.
+    </p>
+    <p>Slides are available for the discussions I led.</p>
+  </div>
+
+  <section class="group">
+    <h2>Fall 2026 · Pilot</h2>
+    <ul role="list">
+      <li>
+        <a href={withBase("/discussions/rl-environments.pdf")} type="application/pdf">RL Environments and the AI Data Business</a>
+      </li>
+      <li>Offensive Cybersecurity <span>(by Kelly)</span></li>
+      <li>AI Short Films <span>(by Tony)</span></li>
+      <li>
+        <a href={withBase("/discussions/personal-ai-assistants.pdf")} type="application/pdf">Personal AI Assistants</a>
+      </li>
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  li:first-child {
+    padding-top: 0;
+  }
+  li span {
+    color: var(--muted);
+    white-space: nowrap;
+  }
+</style>
