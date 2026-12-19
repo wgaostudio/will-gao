@@ -20,6 +20,7 @@
   --muted: #707070;
   --rule: #eaeaea;
   --line: #ababab;
+  --accent: #b0602a;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -29,6 +30,7 @@
   --muted: #aaa;
   --rule: #353535;
   --line: #777;
+  --accent: #e08a55;
 }
 * {
   box-sizing: border-box;
@@ -95,10 +97,9 @@ a,
   text-underline-offset: 0.23em;
   transition: text-decoration-color 0.16s;
 }
-a:hover,
-.more:hover {
-  text-decoration-color: currentColor;
-  color: var(--dark);
+main a:where(:not(.list a, .back)) {
+  color: var(--accent);
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 }
 button {
   border: none;
@@ -121,9 +122,9 @@ footer a,
 .back {
   text-decoration: none;
 }
-nav a:hover,
-footer a:hover,
-.back:hover {
+nav a:is(:hover, :focus-visible),
+footer a:is(:hover, :focus-visible),
+.back:is(:hover, :focus-visible) {
   text-decoration: underline;
 }
 .avatar img {
@@ -419,6 +420,13 @@ nav [aria-current] {
   font-size: 0.875rem;
   color: var(--ink);
   cursor: pointer;
+}
+a:is(:hover, :focus-visible),
+nav a:is(:hover, :focus-visible),
+.more:is(:hover, :focus-visible),
+.demo:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 .demo video {
   display: block;
